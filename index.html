@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الطلاب | Student Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div>
+                <h1>نظام إدارة الطلاب</h1>
+                <span>Student Management</span>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>لوحة التحكم</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-section="students">
+                    <span class="nav-icon">👥</span>
+                    <span>الطلاب</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-section="courses">
+                    <span class="nav-icon">📚</span>
+                    <span>المواد</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-section="grades">
+                    <span class="nav-icon">📝</span>
+                    <span>الدرجات</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-section="search">
+                    <span class="nav-icon">🔍</span>
+                    <span>بحث عن طالب</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="user-info">
+            <div class="user-avatar">أ</div>
+            <div>
+                <div style="font-weight:600;font-size:14px;">المسؤول</div>
+                <div style="font-size:12px;color:var(--text-muted);">Admin</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <div class="header">
+                <div>
+                    <h2>لوحة التحكم</h2>
+                    <p>نظرة عامة على نظام إدارة الطلاب</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card blue">
+                    <div class="icon">👥</div>
+                    <h3 id="stat-students">0</h3>
+                    <p>إجمالي الطلاب</p>
+                </div>
+                <div class="stat-card green">
+                    <div class="icon">📚</div>
+                    <h3 id="stat-courses">0</h3>
+                    <p>عدد المواد</p>
+                </div>
+                <div class="stat-card orange">
+                    <div class="icon">📝</div>
+                    <h3 id="stat-grades">0</h3>
+                    <p>الدرجات المسجلة</p>
+                </div>
+                <div class="stat-card purple">
+                    <div class="icon">📈</div>
+                    <h3 id="stat-avg">0</h3>
+                    <p>متوسط الدرجات</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>آخر الطلاب المسجلين</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الرقم الجامعي</th>
+                                    <th>الاسم</th>
+                                    <th>القسم</th>
+                                    <th>السنة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-students"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="section">
+            <div class="header">
+                <div>
+                    <h2>إدارة الطلاب</h2>
+                    <p>إضافة وتعديل وحذف بيانات الطلاب</p>
+                </div>
+                <button class="btn btn-primary" onclick="openStudentModal()">
+                    ➕ إضافة طالب جديد
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>قائمة الطلاب</h3>
+                    <div class="search-box">
+                        <input type="text" class="form-control" id="student-filter"
+                            placeholder="ابحث بالاسم أو الرقم..." oninput="filterStudents()">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الرقم الجامعي</th>
+                                    <th>الاسم الكامل</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>القسم</th>
+                                    <th>السنة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="section">
+            <div class="header">
+                <div>
+                    <h2>إدارة المواد</h2>
+                    <p>إضافة وتعديل المواد الدراسية</p>
+                </div>
+                <button class="btn btn-primary" onclick="openCourseModal()">
+                    ➕ إضافة مادة جديدة
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>قائمة المواد</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رمز المادة</th>
+                                    <th>اسم المادة</th>
+                                    <th>عدد الوحدات</th>
+                                    <th>القسم</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="courses-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="grades" class="section">
+            <div class="header">
+                <div>
+                    <h2>إدارة الدرجات</h2>
+                    <p>إدخال وعرض درجات الطلاب</p>
+                </div>
+                <button class="btn btn-primary" onclick="openGradeModal()">
+                    ➕ إضافة درجة
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>سجل الدرجات</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>المادة</th>
+                                    <th>الدرجة</th>
+                                    <th>التقدير</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section">
+            <div class="header">
+                <div>
+                    <h2>بحث عن طالب</h2>
+                    <p>ابحث بسرعة عن أي طالب وعرض بياناته ودرجاته</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>أدخل الاسم أو الرقم الجامعي</label>
+                        <div style="display:flex;gap:12px;">
+                            <input type="text" class="form-control" id="search-input"
+                                placeholder="مثال: أحمد أو 2023001">
+                            <button class="btn btn-primary" onclick="searchStudent()">🔍 بحث</button>
+                        </div>
+                    </div>
+                    <div id="search-result" style="margin-top:30px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Modal -->
+    <div class="modal" id="student-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="student-modal-title">إضافة طالب جديد</h3>
+                <button class="close-modal" onclick="closeModal('student-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="student-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الرقم الجامعي *</label>
+                        <input type="text" class="form-control" id="student-number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم الكامل *</label>
+                        <input type="text" class="form-control" id="student-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="student-email">
+                    </div>
+                    <div class="form-group">
+                        <label>القسم *</label>
+                        <select class="form-control" id="student-department">
+                            <option value="هندسة البرمجيات">هندسة البرمجيات</option>
+                            <option value="علوم الحاسوب">علوم الحاسوب</option>
+                            <option value="الشبكات">الشبكات</option>
+                            <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السنة الدراسية *</label>
+                        <select class="form-control" id="student-year">
+                            <option value="الأولى">الأولى</option>
+                            <option value="الثانية">الثانية</option>
+                            <option value="الثالثة">الثالثة</option>
+                            <option value="الرابعة">الرابعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="text" class="form-control" id="student-phone">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('student-modal')">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveStudent()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Modal -->
+    <div class="modal" id="course-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="course-modal-title">إضافة مادة جديدة</h3>
+                <button class="close-modal" onclick="closeModal('course-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="course-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>رمز المادة *</label>
+                        <input type="text" class="form-control" id="course-code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم المادة *</label>
+                        <input type="text" class="form-control" id="course-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الوحدات *</label>
+                        <input type="number" class="form-control" id="course-credits" min="1" max="6" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label>القسم *</label>
+                        <select class="form-control" id="course-department">
+                            <option value="هندسة البرمجيات">هندسة البرمجيات</option>
+                            <option value="علوم الحاسوب">علوم الحاسوب</option>
+                            <option value="الشبكات">الشبكات</option>
+                            <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('course-modal')">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveCourse()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grade Modal -->
+    <div class="modal" id="grade-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة درجة</h3>
+                <button class="close-modal" onclick="closeModal('grade-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>الطالب *</label>
+                    <select class="form-control" id="grade-student"></select>
+                </div>
+                <div class="form-group">
+                    <label>المادة *</label>
+                    <select class="form-control" id="grade-course"></select>
+                </div>
+                <div class="form-group">
+                    <label>الدرجة (من 20) *</label>
+                    <input type="number" class="form-control" id="grade-value" min="0" max="20" step="0.25">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('grade-modal')">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveGrade()">حفظ الدرجة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span id="toast-icon">✅</span>
+        <span id="toast-message">تمت العملية بنجاح</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
