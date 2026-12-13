@@ -16,4 +16,8 @@
 - `script.js`: منطق التطبيق، إدارة البيانات في `localStorage`، والتفاعل مع الواجهة.
 
 ## طريقة التشغيل
-افتح ملف `index.html` مباشرة في أي متصفح ويب.
+1. انسخ المشروع:
+   ```bash
+   git clone https://github.com/barkatlilya082-debug/student-management-system.git
+   ```
+2. افتح ملف `index.html` مباشرة في أي متصفح ويب.
